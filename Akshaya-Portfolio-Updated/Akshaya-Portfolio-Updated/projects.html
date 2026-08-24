@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Akshaya S V</title>
+  <meta name="description" content="Full-stack and machine-learning projects by Akshaya S V, including a real-time crop market price API and an AI-based smart parking system.">
+  <meta name="robots" content="index, follow">
+  <!-- No canonical tag yet: add one with your real deployed URL once this site is live. -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects — Akshaya S V">
+  <meta property="og:description" content="Full-stack and machine-learning projects by Akshaya S V.">
+  <meta property="og:site_name" content="Akshaya S V Portfolio">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Projects — Akshaya S V">
+  <meta name="twitter:description" content="Full-stack and machine-learning projects by Akshaya S V.">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect width=%2216%22 height=%2216%22 fill=%22%2314181C%22/><rect x=%224%22 y=%224%22 width=%228%22 height=%228%22 fill=%22%23FF9F1C%22/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" data-landmark="header (banner)">
+    <div class="wrap">
+      <a class="logotype" href="index.html">akshaya<span>.</span>sv</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary" data-landmark="nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button class="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true">&#9789;</span>
+          <span class="theme-toggle__label">Dark</span>
+        </button>
+        <button class="landmark-toggle" type="button" aria-pressed="false">
+          Show semantic landmarks
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" data-landmark="main">
+
+    <section class="page-hero wrap" aria-labelledby="work-heading">
+      <p class="eyebrow">Projects</p>
+      <h1 id="work-heading">Things I've built.</h1>
+      <p class="lede">Two full-stack projects, one of them peer-reviewed and published at an IEEE conference.</p>
+    </section>
+
+    <section class="wrap" aria-label="Project case studies" data-landmark="section">
+
+      <article class="card" id="crop-market">
+        <h2>Real-Time Crop Market Price Analysis</h2>
+        <p class="eyebrow">Backend API · Node.js · 2025</p>
+
+        <figure class="project-shot">
+          <img
+            src="assets/crop-price-dashboard.png"
+            alt="CropPrice India dashboard showing coconut price analysis for Erode district: minimum, modal, and maximum price per quintal, plus a 12-month price trend chart."
+            loading="lazy"
+            width="1920" height="920">
+          <figcaption>Live dashboard — coconut price analysis for Erode district.</figcaption>
+        </figure>
+
+        <dl class="project-meta">
+          <div>
+            <dt>Problem</dt>
+            <dd>Farmers and traders in Tamil Nadu lacked an easy way to compare live crop prices across districts.</dd>
+          </div>
+          <div>
+            <dt>Solution</dt>
+            <dd>A backend API that fetches and analyzes real-time crop market prices via the Agmarknet API, with district-wise price comparison.</dd>
+          </div>
+          <div>
+            <dt>Key features</dt>
+            <dd>District-wise price comparison · response caching · rate limiting · secure REST endpoints</dd>
+          </div>
+        </dl>
+
+        <ul class="tags" aria-label="Technologies used">
+          <li>Node.js</li><li>Express.js</li><li>REST API</li>
+          <li>Axios</li><li>Agmarknet API (data.gov.in)</li><li>Node Cache</li>
+        </ul>
+
+        <p class="project-links">
+          <a class="btn" href="https://github.com/AkshayaSV12/Real-time-crop-market.git" rel="noopener noreferrer" target="_blank">
+            View on GitHub <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </p>
+      </article>
+
+      <article class="card" id="scope">
+        <h2>SCOPE — Smart Co-Operative Parking Environment Based on AI</h2>
+        <p class="eyebrow">Full-stack · React · Flask · 2025</p>
+
+        <figure class="project-shot">
+          <img
+            src="assets/scope-login.png"
+            alt="SCOPE app login screen, titled AI Smart Parking India, with email and password fields and a login button."
+            loading="lazy"
+            width="456" height="793">
+          <figcaption>Login screen for the SCOPE smart parking app.</figcaption>
+        </figure>
+
+        <dl class="project-meta">
+          <div>
+            <dt>Problem</dt>
+            <dd>Drivers often circle for parking because availability isn't known in advance, wasting time and fuel.</dd>
+          </div>
+          <div>
+            <dt>Solution</dt>
+            <dd>A full-stack smart parking web app that detects and predicts real-time spot availability using machine learning.</dd>
+          </div>
+          <div>
+            <dt>Key features</dt>
+            <dd>CNN-based image classification · KNN-based occupancy prediction · React front end · Flask ML API · MongoDB storage</dd>
+          </div>
+        </dl>
+
+        <ul class="tags" aria-label="Technologies used">
+          <li>React.js</li><li>Node.js</li><li>Python</li>
+          <li>Flask</li><li>MongoDB</li><li>CNN / KNN</li>
+        </ul>
+
+        <p class="project-links">
+          <a class="btn" href="https://github.com/AkshayaSV12/SCOPE" rel="noopener noreferrer" target="_blank">
+            View on GitHub <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </p>
+      </article>
+
+    </section>
+
+    <section class="wrap" aria-labelledby="pub-heading" data-landmark="section">
+      <h2 id="pub-heading">Publication</h2>
+      <div class="card">
+        <h3>SCOPE: Smart Co-Operative Parking Environment Based on AI</h3>
+        <p>Presented at the IEEE 12th International Conference on
+          Reliability, Infocom Technology and Optimization
+          (Trends and Future Directions) — ICRITO, 2025.</p>
+        <p>
+          <a href="https://ieeexplore.ieee.org/document/11241276" rel="noopener noreferrer" target="_blank">
+            Read on IEEE Xplore <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" data-landmark="footer (contentinfo)">
+    <div class="wrap">
+      <p>© 2026 Akshaya S V. Built with semantic HTML5.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

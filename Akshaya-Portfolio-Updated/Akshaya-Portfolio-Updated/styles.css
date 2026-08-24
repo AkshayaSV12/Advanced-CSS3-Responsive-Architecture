@@ -1,0 +1,690 @@
+/* =========================================================
+   Asha Rao — Portfolio
+   Design tokens
+   ========================================================= */
+:root {
+  /* Color */
+  --paper:        #F7F5F1;   /* page background, cool off-white, not cream/tan */
+  --paper-dim:     #EDEAE3;  /* card background */
+  --ink:          #14181C;   /* primary text */
+  --ink-soft:     #4B5359;   /* secondary text */
+  --line:         #D8D4CC;   /* hairlines / borders */
+  --signal:       #FF9F1C;   /* focus / accent — echoes a visible focus ring */
+  --signal-ink:   #5C3A00;   /* accessible text-on-signal */
+  --teal:         #0B6E6E;   /* links, secondary accent */
+  --teal-dark:    #08514F;
+  --error:        #B3261E;
+  --error-bg:     #FBEAE9;
+  --success:      #14532D;
+  --success-bg:   #E7F3EA;
+
+  /* Type */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:    "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1:  clamp(1.25rem, 1.16rem + 0.45vw, 1.5rem);
+  --step-2:  clamp(1.6rem, 1.42rem + 0.9vw, 2.1rem);
+  --step-3:  clamp(2.1rem, 1.7rem + 1.9vw, 3.2rem);
+  --step-4:  clamp(2.75rem, 2.1rem + 3.2vw, 4.6rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.75rem;
+  --space-4: 2.75rem;
+  --space-5: 4.5rem;
+  --space-6: 7rem;
+
+  --content-max: 68rem;
+  --radius: 3px;
+
+  /* Tokens that vary by theme but weren't custom properties before */
+  --header-bg: rgba(247, 245, 241, 0.92);
+  --input-bg:  #FFFFFF;
+
+  color-scheme: light;
+}
+
+/* =========================================================
+   Dark theme
+   Same token names, different values — every component below
+   already reads from these variables, so the whole site retheme
+   just from this block plus the toggle that sets the attribute.
+   ========================================================= */
+[data-theme="dark"] {
+  --paper:        #14181C;
+  --paper-dim:    #1D2227;
+  --ink:          #F3F1EC;
+  --ink-soft:     #ABB4BA;
+  --line:         #2B3136;
+  --signal:       #FF9F1C;
+  --signal-ink:   #FFC978;
+  --teal:         #5EEAD4;
+  --teal-dark:    #2DD4BF;
+  --error:        #FF8A80;
+  --error-bg:     rgba(255, 138, 128, 0.12);
+  --success:      #6EE7A0;
+  --success-bg:   rgba(110, 231, 160, 0.12);
+
+  --header-bg: rgba(20, 24, 28, 0.86);
+  --input-bg:  #20262C;
+
+  color-scheme: dark;
+}
+
+/* Respect system preference until the person picks explicitly —
+   .theme-toggle sets data-theme and that always wins over this. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:        #14181C;
+    --paper-dim:    #1D2227;
+    --ink:          #F3F1EC;
+    --ink-soft:     #ABB4BA;
+    --line:         #2B3136;
+    --signal:       #FF9F1C;
+    --signal-ink:   #FFC978;
+    --teal:         #5EEAD4;
+    --teal-dark:    #2DD4BF;
+    --error:        #FF8A80;
+    --error-bg:     rgba(255, 138, 128, 0.12);
+    --success:      #6EE7A0;
+    --success-bg:   rgba(110, 231, 160, 0.12);
+
+    --header-bg: rgba(20, 24, 28, 0.86);
+    --input-bg:  #20262C;
+
+    color-scheme: dark;
+  }
+}
+
+/* =========================================================
+   Reset
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0 0 var(--space-2);
+  color: var(--ink);
+}
+h1 { font-size: var(--step-4); font-weight: 500; letter-spacing: -0.01em; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+p  { margin: 0 0 var(--space-2); max-width: 62ch; }
+
+a { color: var(--teal); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--teal-dark); }
+
+ul, ol { padding-left: 1.25em; }
+
+img, svg { max-width: 100%; display: block; }
+
+/* =========================================================
+   Accessibility primitives
+   ========================================================= */
+
+/* Visually hidden but available to assistive tech */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Skip link — hidden until focused */
+.skip-link {
+  position: absolute;
+  top: -3rem;
+  left: var(--space-2);
+  z-index: 100;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.75em 1.25em;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* Consistent, highly visible focus ring across every interactive element.
+   This is the site's signature: the "signal" accent literally IS the
+   focus color used everywhere else, so the identity system and the
+   accessibility requirement are the same decision. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* =========================================================
+   Layout
+   ========================================================= */
+.wrap {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+/* Header / primary nav */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  padding-block: var(--space-2);
+  position: sticky;
+  top: 0;
+  background: var(--header-bg);
+  backdrop-filter: blur(6px);
+  z-index: 50;
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+.logotype {
+  font-family: var(--font-mono);
+  font-size: var(--step-0);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.logotype span { color: var(--signal-ink); }
+
+/* Mobile-first: base rules are the small-screen, collapsed nav.
+   The min-width query further down reveals the horizontal bar
+   and hides the toggle — the reverse of a desktop-first cascade. */
+.nav-toggle {
+  display: inline-block;
+  order: 2;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.5em 0.75em;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.primary-nav {
+  display: none;
+  order: 4;
+  flex-basis: 100%;
+  border-top: 1px solid var(--line);
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+}
+.primary-nav.is-open { display: block; }
+
+.primary-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+.primary-nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: var(--step--1);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  padding: 0.35em 0.1em;
+  border-bottom: 2px solid transparent;
+  display: inline-block;
+}
+.primary-nav a:hover { color: var(--ink); border-bottom-color: var(--line); }
+.primary-nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--signal);
+}
+
+.header-controls { order: 3; }
+.logotype { order: 1; }
+
+/* Theme toggle — swaps [data-theme] on <html>; every color below
+   is already a custom property, so this is the only place the
+   light/dark mechanism itself needs styling. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  background: var(--paper-dim);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.4em 0.8em;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--ink-soft); }
+.theme-toggle__icon { font-size: 0.95em; line-height: 1; }
+
+/* Landmark-map toggle — demonstrates the page's own semantic structure */
+.landmark-toggle {
+  background: var(--paper-dim);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.4em 0.8em;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.landmark-toggle[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+body.show-landmarks [data-landmark] {
+  outline: 1.5px dashed var(--teal);
+  outline-offset: -1px;
+  position: relative;
+}
+body.show-landmarks [data-landmark]::before {
+  content: attr(data-landmark);
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  transform: translateY(-100%);
+  background: var(--teal);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+/* Sections */
+section, .page-hero { padding-block: var(--space-5); }
+.page-hero { padding-block-start: var(--space-4); }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--teal-dark);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: var(--space-1);
+}
+
+.lede { font-size: var(--step-1); color: var(--ink-soft); max-width: 46ch; }
+
+/* Grid of cards */
+.grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.card {
+  background: var(--paper-dim);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+.card h3 { font-size: var(--step-1); margin-bottom: 0.4em; }
+.card .tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  padding: 0;
+  margin: var(--space-1) 0 0;
+}
+.card .tags li {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2em 0.7em;
+  color: var(--ink-soft);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  text-decoration: none;
+  padding: 0.75em 1.4em;
+  border-radius: var(--radius);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.btn-primary:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+
+/* Skills / definition list */
+.skill-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-2) var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.skill-list li {
+  border-top: 1px solid var(--line);
+  padding-top: 0.5em;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+/* Page-level 2D grid: home page "featured projects + skills" panel.
+   Mobile-first base is a single stacked column; the min-width:64em
+   query above turns this into a real two-dimensional layout with
+   named grid-template-areas (wide content column + sticky rail). */
+.panels-grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Two-column layouts (About / Contact pages) */
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+@media (min-width: 48em) {
+  .split-layout {
+    grid-template-columns: 2fr 1fr;
+  }
+  .split-layout.split-even {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.social-row {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+.social-row a { color: var(--ink-soft); }
+.social-row a:hover { color: var(--ink); }
+
+.card + .card { margin-top: var(--space-4); }
+.section-spacer { margin-top: var(--space-4); }
+
+.project-meta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75em 1.5em;
+  margin: var(--space-2) 0;
+}
+@media (min-width: 48em) {
+  .project-meta { grid-template-columns: repeat(3, 1fr); }
+}
+.project-meta dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--teal-dark);
+  margin-bottom: 0.15em;
+}
+.project-meta dd { margin: 0; color: var(--ink-soft); }
+.project-links {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.project-shot {
+  margin: 0 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper-dim);
+}
+.project-shot img { width: 100%; height: auto; display: block; }
+.project-shot figcaption {
+  padding: 0.6em 0.9em;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+}
+
+/* Timeline (About page) */
+.timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+.timeline li { padding: 0 0 var(--space-3) var(--space-3); position: relative; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -6px; top: 6px;
+  width: 10px; height: 10px;
+  background: var(--signal);
+  border-radius: 50%;
+}
+.timeline time {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--teal-dark);
+  margin-bottom: 0.2em;
+}
+
+/* Forms */
+.form-field { margin-bottom: var(--space-3); }
+.form-field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  margin-bottom: 0.4em;
+  color: var(--ink);
+}
+.form-field .hint {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin-top: 0.35em;
+}
+.required-flag { color: var(--error); }
+input[type="text"],
+input[type="email"],
+textarea,
+select {
+  width: 100%;
+  font: inherit;
+  padding: 0.75em 0.9em;
+  border: 1px solid var(--ink-soft);
+  border-radius: var(--radius);
+  background: var(--input-bg);
+  color: var(--ink);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+textarea { resize: vertical; min-height: 8rem; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+.error-text {
+  color: var(--error);
+  font-size: 0.85rem;
+  margin-top: 0.35em;
+  display: block;
+}
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  margin: 0 0 var(--space-3);
+}
+legend {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  padding: 0 0.5em;
+  color: var(--ink-soft);
+}
+.radio-row { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.radio-row label { display: flex; align-items: center; gap: 0.5em; font-family: var(--font-body); }
+
+#form-status {
+  border-radius: var(--radius);
+  padding: var(--space-2);
+  font-size: var(--step--1);
+  margin-bottom: var(--space-2);
+}
+#form-status:empty { display: none; }
+#form-status.success { background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+#form-status.error { background: var(--error-bg); color: var(--error); border: 1px solid var(--error); }
+
+/* Contact info list */
+.contact-methods { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.contact-methods a { font-family: var(--font-mono); }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-block: var(--space-4);
+  margin-top: var(--space-5);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+.site-footer nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+}
+.site-footer nav a { color: var(--ink-soft); }
+
+/* =========================================================
+   Mobile-first breakpoints
+   Base rules above are phone-first. Each query below only ADDS
+   or overrides for a wider viewport — nothing is taken away.
+     30em (~480px)  large phone     — tighten up spacing only
+     48em (~768px)  tablet          — horizontal nav returns
+     64em (~1024px) small desktop   — page-level 2D grids switch on
+     80em (~1280px) wide desktop    — a little extra breathing room
+   ========================================================= */
+
+/* --- Tablet: 48em -------------------------------------------------- */
+@media (min-width: 48em) {
+  .nav-toggle { display: none; }
+
+  .primary-nav {
+    display: block;
+    order: 2;
+    flex-basis: auto;
+    border-top: 0;
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .primary-nav ul { flex-direction: row; gap: var(--space-3); }
+
+  .header-controls { order: 3; }
+}
+
+/* --- Small desktop: 64em ------------------------------------------- */
+@media (min-width: 64em) {
+  :root { --content-max: 72rem; }
+
+  /* Home page: featured projects + skills become a real page-level
+     2D grid — a wide content column and a sticky skills rail,
+     instead of two blocks stacked one after another. */
+  .panels-grid {
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas: "projects skills";
+    align-items: start;
+  }
+  .panel-projects { grid-area: projects; }
+  .panel-skills   { grid-area: skills; position: sticky; top: 6rem; }
+
+  /* About page: achievements become an asymmetric 4-column,
+     2-row grid instead of a uniform auto-fit wall of cards —
+     the paper prize is the one result worth a bigger frame. */
+  .grid--feature {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, auto);
+    grid-template-areas:
+      "feature feature b c"
+      "feature feature d e";
+  }
+  .grid--feature > :nth-child(1) { grid-area: feature; }
+  .grid--feature > :nth-child(2) { grid-area: b; }
+  .grid--feature > :nth-child(3) { grid-area: c; }
+  .grid--feature > :nth-child(4) { grid-area: d; }
+  .grid--feature > :nth-child(5) { grid-area: e; }
+  .grid--feature > :nth-child(1) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--paper);
+    border: 1px solid var(--signal);
+  }
+  .grid--feature > :nth-child(1) h3 { font-size: var(--step-2); }
+}
+
+/* --- Wide desktop: 80em --------------------------------------------- */
+@media (min-width: 80em) {
+  :root { --content-max: 76rem; }
+}
